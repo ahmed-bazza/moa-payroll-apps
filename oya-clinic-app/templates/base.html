@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or clinic_name }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="page">
+<header class="hero"><div><div class="eyebrow">Secure MOA payroll tracker</div><h1>{{ title or clinic_name }}</h1>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}<div class="clock-card"><span>Live clinic clock</span><b id="live-clock">--</b></div></div>{% if session.get('user_id') %}<a class="btn ghost" href="{{ url_for('logout') }}">Logout</a>{% endif %}</header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</div>
+<script>
+function money(v){return Number(v||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});}function tick(){const c=document.getElementById('live-clock');if(c)c.textContent=new Date().toLocaleString('en-CA',{year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});document.querySelectorAll('[data-live-shift]').forEach(el=>{const start=new Date(el.dataset.start);const rate=Number(el.dataset.rate||0);if(isNaN(start.getTime()))return;const h=Math.max(0,(new Date()-start)/36e5);const hours=document.getElementById(el.dataset.hoursTarget);const gross=document.getElementById(el.dataset.grossTarget);if(hours)hours.textContent=h.toFixed(2);if(gross)gross.textContent=money(h*rate);});}setInterval(tick,1000);tick();
+</script></body></html>

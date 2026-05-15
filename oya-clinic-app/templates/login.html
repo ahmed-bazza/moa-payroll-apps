@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% set title = clinic_name %}{% set subtitle = "Independent clinic app. Select account and enter PIN." %}{% block content %}
+<section class="card narrow"><form method="post" class="form"><label><span>Account</span><select name="user_id" required>{% for u in users %}<option value="{{ u.id }}">{{ u.name }} — {{ u.role }}</option>{% endfor %}</select></label><label><span>PIN</span><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label><button class="btn primary huge" type="submit">Login</button></form><div class="note">First run default PINs: MOA <b>1111</b>. Admin PIN is listed in README. Change PINs before real use.</div></section>
+{% endblock %}
